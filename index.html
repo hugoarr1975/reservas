@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reserva Carne al Barril - 7 de Diciembre</title>
+  <style>
+    :root {
+      --primary: #b91c1c;
+      --primary-dark: #991b1b;
+      --success: #16a34a;
+      --dark: #1f2937;
+      --muted: #6b7280;
+      --bg: #f9fafb;
+      --card: #ffffff;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--dark);
+      margin: 0;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      background: var(--card);
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      text-align: center;
+      color: var(--primary);
+      margin: 0 0 4px 0;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0 0 20px 0;
+    }
+
+    .plate-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #fff;
+    }
+
+    .plate-info h3 {
+      margin: 0 0 4px 0;
+      font-size: 1rem;
+    }
+
+    .plate-info p {
+      margin: 0 0 6px 0;
+      font-size: 0.85rem;
+      color: #4b5563;
+      line-height: 1.35;
+    }
+
+    .price {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    .counter {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .counter button {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: bold;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .counter button:active {
+      background: var(--primary-dark);
+    }
+
+    .counter span {
+      font-weight: 700;
+      min-width: 22px;
+      text-align: center;
+      font-size: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .payment-box {
+      background: #f3f4f6;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      border: 1px solid #d1d5db;
+    }
+
+    .payment-box p {
+      margin: 0 0 8px 0;
+      font-size: 0.88rem;
+      line-height: 1.4;
+    }
+
+    .file-input {
+      background: #fff;
+      padding: 7px;
+      font-size: 0.85rem;
+    }
+
+    .helper-text {
+      color: var(--muted);
+      font-size: 0.78rem;
+      display: block;
+      margin-top: 4px;
+    }
+
+    .total-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 12px 14px;
+      border-radius: 10px;
+      text-align: right;
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 16px 0;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--success);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .submit-btn:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    .status-msg {
+      text-align: center;
+      margin-top: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>🔥 Carne al Barril - 7 de Dic 🔥</h1>
+    <p class="subtitle">Haz tu reserva anticipada. Combina tus platos y envíanos tus datos.</p>
+
+    <!-- Opción 1 -->
+    <div class="plate-card">
+      <div class="plate-info">
+        <h3>Opción 1: 200g Carne + 200g Costilla</h3>
+        <p>Papa, arepa y guacamole.</p>
+        <span class="price">$25.000</span>
+      </div>
+      <div class="counter">
+        <button type="button" aria-label="Restar Opción 1" onclick="updateQty(1, -1)">-</button>
+        <span id="qty1">0</span>
+        <button type="button" aria-label="Sumar Opción 1" onclick="updateQty(1, 1)">+</button>
+      </div>
+    </div>
+
+    <!-- Opción 2 -->
+    <div class="plate-card">
+      <div class="plate-info">
+        <h3>Opción 2: 400g Carne al Barril</h3>
+        <p>Papa, arepa y guacamole.</p>
+        <span class="price">$35.000</span>
+      </div>
+      <div class="counter">
+        <button type="button" aria-label="Restar Opción 2" onclick="updateQty(2, -1)">-</button>
+        <span id="qty2">0</span>
+        <button type="button" aria-label="Sumar Opción 2" onclick="updateQty(2, 1)">+</button>
+      </div>
+    </div>
+
+    <form id="orderForm">
+      <div class="form-group">
+        <label for="nombre">Nombre completo *</label>
+        <input type="text" id="nombre" required placeholder="Ej: Carlos Pérez">
+      </div>
+
+      <div class="form-group">
+        <label for="celular">Número de celular (WhatsApp) *</label>
+        <input type="tel" id="celular" required pattern="[0-9]{10}" placeholder="Ej: 3001234567">
+        <small class="helper-text">Ingresa 10 dígitos sin espacios ni guiones.</small>
+      </div>
+
+      <div class="form-group">
+        <label for="barrio">Barrio *</label>
+        <input type="text" id="barrio" required placeholder="Ej: Suba Rincón">
+      </div>
+
+      <div class="form-group">
+        <label for="direccion">Dirección exacta *</label>
+        <input type="text" id="direccion" required placeholder="Ej: Calle 128 # 90-15 Apto 302">
+      </div>
+
+      <div class="form-group">
+        <label for="horario">Franja horaria de entrega (7 de Dic) *</label>
+        <select id="horario" required>
+          <option value="12:00 m - 1:00 pm">12:00 m - 1:30 pm</option>
+          <option value="1:00 pm - 2:00 pm">1:30 pm - 3:00 pm</option>
+          <option value="6:00 pm - 7:30 pm">6:00 pm - 7:30 pm (Noche de Velitas)</option>
+          <option value="7:30 pm - 9:00 pm">7:30 pm - 9:00 pm (Noche de Velitas)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="pago">Método de pago *</label>
+        <select id="pago" required onchange="togglePaymentBox()">
+          <option value="Nequi">Nequi</option>
+          <option value="Daviplata">Daviplata</option>
+          <option value="Efectivo contra entrega">Efectivo contra entrega</option>
+        </select>
+      </div>
+
+      <div id="transferBox" class="payment-box">
+        <p>
+          <strong>Datos para transferencia:</strong><br>
+          📲 Nequi / Daviplata: <strong>3002519984</strong><br>
+          👤 Titular: <strong>Hugo Rojas</strong>
+        </p>
+        <label for="comprobante">Comprobante de pago (Opcional)</label>
+        <input type="file" id="comprobante" class="file-input" accept="image/*,.pdf">
+        <small class="helper-text">Máximo 5 MB (imagen o PDF). Si aún no pagas, envía la reserva y manda el comprobante después.</small>
+      </div>
+
+      <div class="form-group">
+        <label for="notas">Observaciones adicionales (Opcional)</label>
+        <textarea id="notas" rows="2" placeholder="Ej: Portería 24 horas, sin guacamole..."></textarea>
+      </div>
+
+      <div class="total-box">
+        Platos seleccionados: <span id="totalPlates">0</span><br>
+        Total platos: $<span id="totalAmount">0</span><br>
+        <small class="helper-text">*El domicilio se confirma según barrio y franja.</small>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">Confirmar Reserva</button>
+      <div class="status-msg" id="statusMsg"></div>
+    </form>
+  </div>
+
+  <script>
+    const WEBHOOK_URL = 'https://mi-parther-ia-core-reservas.c4qlej.easypanel.host/';
+    const PRICE_1 = 25000;
+    const PRICE_2 = 35000;
+    const MAX_FILE_BYTES = 5 * 1024 * 1024;
+
+    let qty1 = 0;
+    let qty2 = 0;
+
+    function updateQty(option, delta) {
+      if (option === 1) {
+        qty1 = Math.max(0, qty1 + delta);
+        document.getElementById('qty1').textContent = qty1;
+      } else if (option === 2) {
+        qty2 = Math.max(0, qty2 + delta);
+        document.getElementById('qty2').textContent = qty2;
+      }
+
+      const totalPlates = qty1 + qty2;
+      const totalAmount = (qty1 * PRICE_1) + (qty2 * PRICE_2);
+
+      document.getElementById('totalPlates').textContent = totalPlates;
+      document.getElementById('totalAmount').textContent = totalAmount.toLocaleString('es-CO');
+    }
+
+    function togglePaymentBox() {
+      const metodo = document.getElementById('pago').value;
+      const box = document.getElementById('transferBox');
+      box.style.display = (metodo === 'Efectivo contra entrega') ? 'none' : 'block';
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || '');
+          const base64String = result.includes(',') ? result.split(',')[1] : result;
+          resolve({
+            base64: base64String,
+            fileName: file.name,
+            mimeType: file.type || 'application/octet-stream',
+            sizeBytes: file.size
+          });
+        };
+        reader.onerror = () => reject(new Error('No se pudo leer el archivo.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function generateOrderId(celular) {
+      const suffix = celular.slice(-4);
+      const randomNum = Math.floor(100 + Math.random() * 900);
+      return `BARRIL-${suffix}-${randomNum}`;
+    }
+
+    document.getElementById('orderForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const statusMsg = document.getElementById('statusMsg');
+      statusMsg.textContent = '';
+
+      if (qty1 + qty2 === 0) {
+        statusMsg.style.color = '#dc2626';
+        statusMsg.textContent = 'Debes seleccionar al menos un plato antes de enviar.';
+        return;
+      }
+
+      const fileInput = document.getElementById('comprobante');
+      const selectedFile = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
+
+      if (selectedFile && selectedFile.size > MAX_FILE_BYTES) {
+        statusMsg.style.color = '#dc2626';
+        statusMsg.textContent = 'El comprobante supera los 5 MB. Sube una imagen o PDF más liviano.';
+        return;
+      }
+
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando reserva...';
+
+      try {
+        const archivoData = selectedFile ? await fileToBase64(selectedFile) : null;
+        const nombre = document.getElementById('nombre').value.trim();
+        const celular = document.getElementById('celular').value.trim();
+        const totalPlates = qty1 + qty2;
+        const totalAmount = (qty1 * PRICE_1) + (qty2 * PRICE_2);
+
+        const payload = {
+          fecha_registro: new Date().toISOString(),
+          fecha_evento: '2026-12-07',
+          order_id: generateOrderId(celular),
+          nombre: nombre,
+          celular: celular,
+          barrio: document.getElementById('barrio').value.trim(),
+          direccion: document.getElementById('direccion').value.trim(),
+          opcion_1_200g_carne_200g_costilla: qty1,
+          opcion_2_400g_carne: qty2,
+          total_platos: totalPlates,
+          valor_total: totalAmount,
+          horario_entrega: document.getElementById('horario').value,
+          metodo_pago: document.getElementById('pago').value,
+          notas: document.getElementById('notas').value.trim(),
+          tiene_comprobante: Boolean(archivoData),
+          estado_pago: archivoData ? 'COMPROBANTE_ENVIADO' : 'PENDIENTE_PAGO',
+          archivo: archivoData
+        };
+
+        const response = await fetch(WEBHOOK_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        statusMsg.style.color = '#16a34a';
+        statusMsg.textContent = archivoData
+          ? '¡Reserva y comprobante enviados! Validaremos tu pago y te escribiremos por WhatsApp.'
+          : '¡Reserva registrada! Te escribiremos por WhatsApp para coordinar el pago y la entrega.';
+
+        document.getElementById('orderForm').reset();
+        qty1 = 0;
+        qty2 = 0;
+        updateQty(1, 0);
+        togglePaymentBox();
+      } catch (err) {
+        statusMsg.style.color = '#dc2626';
+        statusMsg.textContent = 'No se pudo enviar la reserva. Verifica tu conexión o intenta de nuevo.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Confirmar Reserva';
+      }
+    });
+
+    togglePaymentBox();
+  </script>
+</body>
+</html>
