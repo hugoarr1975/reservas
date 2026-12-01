@@ -261,8 +261,8 @@
       <div class="form-group">
         <label for="horario">Franja horaria de entrega (7 de Dic) *</label>
         <select id="horario" required>
-          <option value="12:00 m - 1:00 pm">12:00 m - 1:30 pm</option>
-          <option value="1:00 pm - 2:00 pm">1:30 pm - 3:00 pm</option>
+          <option value="12:00 m - 1:00 pm">12:00 m - 1:00 pm</option>
+          <option value="1:00 pm - 2:00 pm">1:00 pm - 2:00 pm</option>
           <option value="6:00 pm - 7:30 pm">6:00 pm - 7:30 pm (Noche de Velitas)</option>
           <option value="7:30 pm - 9:00 pm">7:30 pm - 9:00 pm (Noche de Velitas)</option>
         </select>
@@ -305,7 +305,7 @@
   </div>
 
   <script>
-    const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwG8xN8XzvFnftedelFTDtClr9E-BqLhGoj4q1_-7m4Lxu7ABW53wwMfLGZJJfTL1yx/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwG8xN8XzvFnftedelFTDtClr9E-BqLhGoj4q1_-7m4Lxu7ABW53wwMfLGZJJfTL1yx/exec';
     const PRICE_1 = 25000;
     const PRICE_2 = 35000;
     const MAX_FILE_BYTES = 5 * 1024 * 1024;
@@ -411,7 +411,7 @@
           archivo: archivoData
         };
 
-        const response = await fetch(WEBHOOK_URL, {
+        await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
           mode: 'no-cors',
           headers: {
@@ -420,14 +420,10 @@
           body: JSON.stringify(payload)
         });
 
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
-        }
-
         statusMsg.style.color = '#16a34a';
         statusMsg.textContent = archivoData
-          ? '¡Reserva y comprobante enviados! Validaremos tu pago y te escribiremos por WhatsApp.'
-          : '¡Reserva registrada! Te escribiremos por WhatsApp para coordinar el pago y la entrega.';
+          ? '¡Reserva y comprobante enviados! Revisa tu hoja Reservas y la carpeta de Drive.'
+          : '¡Reserva registrada! Revisa tu hoja Reservas para ver el pedido.';
 
         document.getElementById('orderForm').reset();
         qty1 = 0;
