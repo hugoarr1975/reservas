@@ -305,7 +305,7 @@
   </div>
 
   <script>
-    const WEBHOOK_URL = 'https://mi-parther-ia-core-reservas.c4qlej.easypanel.host/';
+    const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwG8xN8XzvFnftedelFTDtClr9E-BqLhGoj4q1_-7m4Lxu7ABW53wwMfLGZJJfTL1yx/exec';
     const PRICE_1 = 25000;
     const PRICE_2 = 35000;
     const MAX_FILE_BYTES = 5 * 1024 * 1024;
@@ -413,8 +413,9 @@
 
         const response = await fetch(WEBHOOK_URL, {
           method: 'POST',
+          mode: 'no-cors',
           headers: {
-            'Content-Type': 'application/json'
+            'Content-Type': 'text/plain;charset=utf-8'
           },
           body: JSON.stringify(payload)
         });
