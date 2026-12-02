@@ -205,15 +205,16 @@
 <body>
 
   <div class="container">
-    <h1>🔥 Carne al Barril - 7 de Dic 🔥</h1>
-    <p class="subtitle">Haz tu reserva anticipada. Combina tus platos y envíanos tus datos.</p>
+    <h1>🔥 Carne a la Parrilla y Barril - 7 de Dic 🔥</h1>
+    <p class="subtitle">👉 Estaremos ubicados en la Cl. 63a Sur #72-62 Sur Barrio Perdomo, frente almacen Cadillac.</p>
+    <p class="subtitle">🛒Haz tu reserva anticipada. Combina tus platos y envíanos tus datos.</p>
 
     <!-- Opción 1 -->
     <div class="plate-card">
       <div class="plate-info">
-        <h3>Opción 1: 200g Carne + 200g Costilla</h3>
-        <p>Papa, arepa y guacamole.</p>
-        <span class="price">$25.000</span>
+        <h3>Opción 1: 150gr Carne + 150gr Costilla</h3>
+        <p>Chorizo, papa, arepa y guacamole.</p>
+        <span class="price">$30.000</span>
       </div>
       <div class="counter">
         <button type="button" aria-label="Restar Opción 1" onclick="updateQty(1, -1)">-</button>
@@ -225,8 +226,8 @@
     <!-- Opción 2 -->
     <div class="plate-card">
       <div class="plate-info">
-        <h3>Opción 2: 400g Carne al Barril</h3>
-        <p>Papa, arepa y guacamole.</p>
+        <h3>Opción 2: 300g Carne a la parrilla</h3>
+        <p>Chorizo, papa, arepa y guacamole.</p>
         <span class="price">$35.000</span>
       </div>
       <div class="counter">
@@ -306,7 +307,7 @@
 
   <script>
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwP1KpibUruH6RgpFW2RHVm-1v90EXYsCn4KpLW_Z6ygjm-MWbhihpEuIVkfHKyPc1V/exec';
-    const PRICE_1 = 25000;
+    const PRICE_1 = 30000;
     const PRICE_2 = 35000;
     const MAX_FILE_BYTES = 5 * 1024 * 1024;
 
@@ -422,8 +423,8 @@
 
         statusMsg.style.color = '#16a34a';
         statusMsg.textContent = archivoData
-          ? '¡Reserva y comprobante enviados! Revisa tu hoja Reservas y la carpeta de Drive.'
-          : '¡Reserva registrada! Revisa tu hoja Reservas para ver el pedido.';
+          ? '¡Reserva y comprobante enviados!'
+          : '¡Reserva registrada!';
 
         document.getElementById('orderForm').reset();
         qty1 = 0;
